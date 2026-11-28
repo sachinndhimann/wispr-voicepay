@@ -131,3 +131,16 @@ Limitation: Devanagari or Gurmukhi names are not transliterated, so `राह�
 ### Demo script
 
 `POST /api/voice/demo/reset`, then: "Aaj sabzi wale ko 350, salon ko 800 aur doodh wale ko 120 rupaye dene hain" → "Rahul ko 500 bhi bhejne hain" (pick Rahul Verma) → "salon wala 800 nahi 900" → Save → Say payments → "Sabzi wale ko pay kar do" → Confirm → Simulate successful payment.
+
+## Deploy on Vercel
+
+`vercel.json` deploys the repo as one Vercel project with two services:
+
+- **frontend** (`frontend/`, Next.js) is public and serves every path, including `/api/*`.
+- **backend** (`backend/`, FastAPI, entrypoint `backend/index.py`) is internal. The frontend reaches it through a service binding that injects `BACKEND_URL`, so don't set `BACKEND_URL` yourself on Vercel.
+
+Optional env vars for the backend: `SARVAM_API_KEY`, `LLM_API_KEY`, `SEED_DEMO_DATA`.
+
+The SQLite database lives in `/tmp` on Vercel. It is reseeded with demo data on each cold start, and tasks you add can vanish when an instance is recycled. That is fine for a demo; use a hosted database for anything persistent.
+
+Run both services locally the Vercel way with `vercel dev`.

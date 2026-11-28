@@ -12,7 +12,11 @@ def _env(name: str) -> str | None:
 
 @dataclass(frozen=True)
 class Settings:
-    database_path: str = field(default_factory=lambda: _env("DATABASE_PATH") or "./data/voicepay.db")
+    # On Vercel only /tmp is writable, and it is wiped whenever an instance is recycled.
+    database_path: str = field(
+        default_factory=lambda: _env("DATABASE_PATH")
+        or ("/tmp/voicepay.db" if _env("VERCEL") else "./data/voicepay.db")
+    )
     seed_demo_data: bool = field(default_factory=lambda: (_env("SEED_DEMO_DATA") or "true").lower() != "false")
     sarvam_api_key: str | None = field(default_factory=lambda: _env("SARVAM_API_KEY"))
     sarvam_stt_model: str = field(default_factory=lambda: _env("SARVAM_STT_MODEL") or "saarika:v2.5")
