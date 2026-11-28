@@ -1,0 +1,47 @@
+.sheet { gap: 12px; }
+.payee { display: flex; gap: 12px; align-items: center; }
+.icon { font-size: 36px; }
+.name { margin: 0; font-size: 21px; font-weight: 700; }
+.payee :global(.upi) { margin: 0; color: var(--muted); }
+.amount { margin: 4px 0 0; font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+.purpose { margin: -6px 0 0; color: var(--muted); font-size: 17px; }
+.safety { margin: 4px 0 0; padding: 12px 14px 12px 32px; border-radius: 12px; background: var(--brand-soft); font-size: 15px; }
+.safety li + li { margin-top: 4px; }
+
+.upiApp {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  margin: -20px -16px calc(-20px - env(safe-area-inset-bottom)); padding: 18px 20px 24px;
+  background: linear-gradient(180deg, #2b1a5c, #4a2a7a); color: #fff; border-radius: 20px 20px 0 0;
+}
+.upiApp :global(.upi) { color: #d9ccf5; margin: 0; }
+.simBadge {
+  margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .08em;
+  padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / .16);
+}
+.upiTitle { margin: 0; font-size: 22px; color: #fff; }
+.upiAmount { margin: 6px 0; font-size: 48px; font-weight: 800; }
+.upiNote { margin: 0; font-size: 15px; color: #e6ddfa; max-width: 34ch; }
+.intent {
+  margin: 4px 0; font-family: ui-monospace, monospace; font-size: 11px; color: #bfaee8;
+  overflow-wrap: anywhere; max-width: 100%;
+}
+.upiPay { background: #fff; color: #2b1a5c; margin-top: 8px; }
+.upiApp :global(.btn-ghost) { color: #e6ddfa; border-color: rgb(255 255 255 / .3); width: 100%; }
+
+.center { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 12px 0 4px; }
+.center h2 { margin: 0; }
+.spinner {
+  width: 56px; height: 56px; border-radius: 50%; border: 6px solid var(--info-soft); border-top-color: var(--info);
+  animation: spin .9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.tick {
+  width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--brand); color: var(--brand-ink); font-size: 52px; font-weight: 800;
+  animation: pop .45s cubic-bezier(.2, 1.6, .4, 1);
+}
+.cross { background: var(--bad); }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.paidLine { margin: 0; font-size: 20px; font-weight: 700; }
+.simChip { margin: 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { .spinner, .tick { animation: none; } }

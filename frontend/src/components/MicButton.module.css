@@ -1,0 +1,29 @@
+.wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mic {
+  position: relative; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--brand); color: var(--brand-ink); display: grid; place-items: center;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--brand) 40%, transparent);
+  transition: background .2s;
+}
+.large .mic { width: 96px; height: 96px; }
+.small .mic { width: 52px; height: 52px; flex: 0 0 auto; }
+.icon { position: relative; z-index: 2; font-size: 40px; line-height: 1; }
+.small .icon { font-size: 24px; }
+.live { background: var(--bad); box-shadow: 0 8px 24px color-mix(in srgb, var(--bad) 45%, transparent); }
+.busy { background: var(--info); cursor: progress; }
+.ring, .ring2 {
+  position: absolute; inset: 0; border-radius: 50%; z-index: 1;
+  background: color-mix(in srgb, var(--bad) 30%, transparent); transition: transform 80ms linear;
+}
+.ring2 { background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.label { font-weight: 700; font-size: 17px; color: var(--text); }
+.bars { display: flex; gap: 4px; align-items: center; height: 56px; }
+.bars i { display: block; width: 6px; border-radius: 3px; background: var(--bad); transition: height 80ms linear; }
+.spinner {
+  display: block; width: 34px; height: 34px; border-radius: 50%;
+  border: 4px solid color-mix(in srgb, var(--brand-ink) 35%, transparent); border-top-color: var(--brand-ink);
+  animation: spin .8s linear infinite;
+}
+.small .spinner { width: 20px; height: 20px; border-width: 3px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } .ring, .ring2 { transition: none; } }
